@@ -3,4 +3,7 @@
     border: 2px solid black;
     overflow: hidden;
     font-family: Arial, sans-serif;
+    top: 0;
+    left: 0;
+    z-index: 10;
 }
