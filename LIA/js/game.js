@@ -39,29 +39,39 @@ invImage.src = "img/placeholder_char2.png";
 // ITEM DATABASE
 const itemDatabase = {
     "Item 1": {
-        name: "Item 1",
+        name: "Attorney's Badge",
         icon: invImage,
-        description: "This is item 1.",
+        description: "It's my badge. Without it, I wouldn't be an attorney.",
     },
     "Item 2": {
         name: "Poison",
         icon: invImage,
-        description: "This is item 2.",
+        description: "It's a small bottle, it's mostly empty. This must've been the poison.",
     },
     "Item 3": {
-        name: "Item 3",
+        name: "Footprint",
         icon: invImage,
-        description: "This is item 3.",
+        description: "A footprint found at the crime scene.",
     },
     "Item 4": {
         name: "Autopsy Report",
         icon: invImage,
-        description: "This is item 4.",
+        description: "Name: BOYFRIEND HOLDER. Time of death: 15/05/06 14:25. Cause of death: Poison.",
     },
     "Item 5": {
         name: "Lipstick",
         icon: invImage,
-        description: "This is item 5.",
+        description: "A lipstick print found on the victim's back, who's lipstick is this?.",
+    },
+    "Item 6": {
+        name: "Lipstick",
+        icon: invImage,
+        description: "A lipstick print found on the victim's back, who's lipstick is this?.",
+    },
+    "Item 7": {
+        name: "Lipstick",
+        icon: invImage,
+        description: "A lipstick print found on the victim's back, who's lipstick is this?.",
     }
     // Add more items as needed
 };
@@ -73,6 +83,7 @@ let isAnimating = false;
 let isTestimony = false;
 let currentPenaltyIndex = 157;
 let pressButton = null;
+// let isPresent = null;
 
 let animState = {
     shakeX: 0,
@@ -888,7 +899,7 @@ const script = [
     },
     { //105
         speaker: "Prosecutor",
-        text: "Not only is there empirical proof of the matter, but the prosecution also has a witness who was present at the scene.",
+        text: "Not only is there empirical proof of the matter, but the prosecution also has a decisive witness who was present at the scene.",
         bg: baddyImage,
         sprite: prosImage,
     },
@@ -1464,7 +1475,197 @@ const script = [
             bg: baddyImage,
             sprite: prosImage, 
         },
-
+        { //185
+            speaker: "Prosecutor",
+            text: "Preposterous! Ms. Placeholder Name is obviously the culprit!",
+            bg: baddyImage,
+            sprite: prosImage, 
+        },
+        { //186
+            speaker: "Prosecutor",
+            text: "Besides, no one else was connected enough, or had a motive to kill her boyfriend!",
+            bg: baddyImage,
+            sprite: prosImage, 
+        },
+        { //187
+            speaker: "Judge",
+            text: "Mr. Lawyer, do you really think someone else could be responsible for this crime?",
+            bg: judgeImage,
+            sprite: judImage, 
+            choices: [
+                { text: "No.", nextIndex: 188 },
+                { text: "Yes.", nextIndex: 192 },
+                
+            ]
+        },
+        { //188
+            speaker: "Me",
+            text: "I... no, it's impossible.",
+            bg: judgeImage,
+            sprite: judImage, 
+        },
+        { //189
+            speaker: "Placeholder Name",
+            text: "Mister Attorney! Please! You can't give up now! We're so close!",
+            bg: defImage,
+            sprite: susImage, 
+            animation: "both",
+            duration: 800,
+            autoAdvance: false
+        },
+        { //190
+            speaker: "Me",
+            text: "(She's right... I can buy us more time, I just have to push harder.)",
+            bg: defImage,
+            sprite: susImage, 
+        },
+        { //191
+            speaker: "Me",
+            text: "Of course I do! I know Ms. Placeholder Name is innocent!",
+            bg: judgeImage,
+            sprite: judImage, 
+        },
+        { //192
+            speaker: "Prosecutor",
+            text: "Very well then, prove it! What evidence do you have that proves someone else could've committed the crime?!",
+            bg: baddyImage,
+            sprite: prosImage, 
+            // isPresent: true,
+            contradictItem: "Item 5",
+            successIndex: 192,
+            penaltyIndex: 157
+        },
+        { //193
+            speaker: "Me",
+            text: "LOOK AT THIS! This clearly proves someone else was involved!",
+            bg: baddyImage,
+            sprite: prosImage, 
+        },
+        { //194
+            speaker: "Prosecutor",
+            text: "Hah! I knew this case would prove to be too much for a junior lawyer to handle.",
+            bg: baddyImage,
+            sprite: prosImage, 
+        },
+        { //195
+            speaker: "Prosecutor",
+            text: "Since I'm feeling generous, I'll give you another chance.",
+            bg: baddyImage,
+            sprite: prosImage, 
+            jumpTo: 192
+        },
+        { //196
+            speaker: "Me",
+            text: "LOOK AT THIS! This is lipstick, which was found on the victim's corpse!",
+            bg: baddyImage,
+            sprite: prosImage, 
+            animation: "both",
+            duration: 800,
+            showItem: "Item 5",
+            autoAdvance: false
+        },
+        { //197
+            speaker: "Prosecutor",
+            text: "That... that proves nothing!",
+            bg: baddyImage,
+            sprite: prosImage, 
+            showItem: "Item 5",
+        },
+        { //198
+            speaker: "Prosecutor",
+            text: "The defendant could've just been wearing that shade of lipstick after the crime!",
+            bg: baddyImage,
+            sprite: prosImage, 
+            showItem: "Item 5",
+        },
+        { //199
+            speaker: "Me",
+            text: "Impossible! The witness doesn't own any lipstick in this shade!",
+            bg: baddyImage,
+            sprite: prosImage, 
+            showItem: "Item 5",
+        },
+        { //200
+            speaker: "Me",
+            text: "Therefore, it is impossible for this kiss mark to belong to her!",
+            bg: baddyImage,
+            sprite: prosImage, 
+            showItem: "Item 5",
+        },
+        { //201
+            speaker: "Prosecutor",
+            text: "Grrrr... why was I not informed of this evidence?!",
+            bg: baddyImage,
+            sprite: prosImage, 
+            animation: "shake",
+            duration: 400,
+            autoAdvance: false
+        },
+        { //202
+            speaker: "Detective Placeholder",
+            text: "I... guess we just didn't look hard enough...",
+            bg: stanImage,
+            sprite: detImage, 
+        },
+        { //203
+            speaker: "Prosecutor",
+            text: "...Once this is over, you and I are going to have a nice. long. chat.",
+            bg: baddyImage,
+            sprite: prosImage, 
+        },
+        { //204
+            speaker: "Me",
+            text: "(That doesn't seem good for the detective.)",
+            bg: baddyImage,
+            sprite: prosImage, 
+        },
+        { //205
+            speaker: "Judge",
+            text: "Enough!",
+            bg: judgeImage,
+            sprite: judImage, 
+            animation: "both",
+            duration: 800,
+            autoAdvance: false
+        },
+        { //206
+            speaker: "Judge",
+            text: "Clearly, we don't have enough facts to properly continue this case today.",
+            bg: judgeImage,
+            sprite: judImage, 
+        },
+        { //207
+            speaker: "Judge",
+            text: "I want the prosecution and the defence to look into this mysterious lipstick, is that understood",
+            bg: judgeImage,
+            sprite: judImage, 
+        },
+        { //208
+            speaker: "Me",
+            text: "Yes, your honor.",
+            bg: judgeImage,
+            sprite: judImage, 
+        },
+        { //209
+            speaker: "Prosecutor",
+            text: "...Yes, your honor.",
+            bg: baddyImage,
+            sprite: prosImage, 
+        },
+        { //210
+            speaker: "Judge",
+            text: "In the meantime, I have no choice but to suspend this trial for the day.",
+            bg: judgeImage,
+            sprite: judImage, 
+        },
+        { //211
+            bg: judgeImage,
+            sprite: judImage, 
+            hideInvButton: true,
+            hideText: true,
+            animation: "sFadeOut, fadeOut",
+            duration: 800
+        },
 ];
 
 function playSceneAnimation(scene) {
@@ -1607,8 +1808,6 @@ function wrapText(text, x, y, maxWidth, lineHeight) {
     ctx.fillText(line, x, y);
 }
 
-
-
 // DRAW INVENTORY TOGGLE BUTTON
 function drawInvButton() {
     if (script[currentIndex].hideInvButton) return;
@@ -1637,12 +1836,12 @@ function drawInventoryModal() {
 
     // Draw inventory slots
     const panelW = 640;
-    const panelH = 400;
-    const panelX = (canvas.width - panelW) / 2;
-    const panelY = (canvas.height - panelH) / 2;
+    const panelH = 500;
+    const panelX = (canvas.width - panelW) / 3;
+    const panelY = (canvas.height - panelH) / 10;
 
     // header
-    ctx.fillStyle = "#ffd700";
+    ctx.fillStyle = "#ffffff";
     ctx.font = "bold 24px Arial";
     ctx.textAlign = "center";
     ctx.fillText("Inventory", panelX + panelW / 2, panelY + 40);
@@ -1653,7 +1852,7 @@ function drawInventoryModal() {
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(splitX, panelY + 60);
-    ctx.lineTo(splitX, panelY + panelH - 50);
+    ctx.lineTo(splitX, panelY + panelH + 20);
     ctx.stroke();
 
     if (inventory.length === 0) {
@@ -1682,10 +1881,10 @@ function drawInventoryModal() {
         });
 
         const isSelected = index === selectedItemIndex;
-        ctx.fillStyle = isSelected ? "#ffd700cc" : "rgba(0, 0, 0, 0.8)";
+        ctx.fillStyle = isSelected ? "rgb(255, 244, 83)" : "rgba(0, 0, 0, 0.8)";
         ctx.fillRect(slotX, slotY, slotW, slotH);
       
-        ctx.strokeStyle = isSelected ? "rgba(255, 215, 0, 0.8)" : "white";
+        ctx.strokeStyle = isSelected ? "rgba(255, 238, 0, 0.8)" : "white";
         ctx.lineWidth = isSelected ? 3 : 1;
         ctx.strokeRect(slotX, slotY, slotW, slotH); // changed fillrect to strokerect
 
@@ -1733,11 +1932,11 @@ function drawInventoryModal() {
         
     const descX = splitX + 20;
     const descY = panelY + 60;
-    const descMaxW = panelW - 260;
+    const descMaxW = panelW - 400;
     const iconSize = 64;
 
     // ITEM IMAGE
-    ctx.strokeStyle = "#ffd700";
+    ctx.strokeStyle = "#ffffff";
     ctx.lineWidth = 2;
         ctx.strokeRect(descX, descY, iconSize, iconSize);
         if (itemData.icon && itemData.icon.complete && itemData.icon.naturalWidth > 0) {
@@ -1857,7 +2056,7 @@ function render() {
         
         if (currentScene.speaker) {
             // DRAW SPEAKER
-            ctx.fillStyle = "#ffd700";
+            ctx.fillStyle = "#ffffff";
             ctx.font = "bold 24px Arial";
             ctx.textAlign = "left";
             ctx.fillText(currentScene.speaker, 60, boxY + 40);
@@ -1884,7 +2083,7 @@ function render() {
                 const btnW = Math.min(650, canvas.width - 100);
                 const btnH = 50;
                 const btnX = (canvas.width - btnW) / 2;
-                const btnY = 80 + index * 65;
+                const btnY = 540 + index * 65;
 
                 activeChoiceBoxes.push({
                     x: btnX,
@@ -2058,6 +2257,7 @@ function pressStatement() {
 function presentSelectedEv() {
     const currentScene = script[currentIndex];
     if (!currentScene.isTestimony || inventory.length === 0) return;
+    // if (!currentScene.isPresent || inventory.length === 0) return;
 
     const chosenItem = inventory[selectedItemIndex];
     inventoryVisible = false;
@@ -2179,6 +2379,10 @@ document.addEventListener("keydown", function (e) {
         presentSelectedEv();
         return;
     }
+    // if (e.code === "KeyE" && script[currentIndex].isPresent) {
+    //     presentSelectedEv();
+    //     return;
+    // }
     if (e.code === "KeyP" && script[currentIndex].isTestimony) {
         pressStatement();
         return;
